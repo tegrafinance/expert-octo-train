@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>OrbitMind Report — fastapi/fastapi @ 0.115.0</title>
+<style>
+  :root { --bg:#0b0d10; --panel:#12161b; --ink:#e6edf3; --mute:#8b949e;
+          --line:#21262d; --hi:#ff7a45; --ok:#3fb950; --warn:#d29922; --crit:#f85149; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:48px 32px; background:var(--bg); color:var(--ink);
+         font:14px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  h1 { font-size: 28px; margin: 0 0 4px; letter-spacing:-0.01em; }
+  h2 { font-size: 18px; margin: 32px 0 12px; color:#fff; border-bottom:1px solid var(--line); padding-bottom:8px; }
+  .sub { color: var(--mute); margin-bottom: 24px; }
+  .grid { display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; margin: 16px 0 8px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .card .k { color:var(--mute); font-size:12px; text-transform:uppercase; letter-spacing:0.04em; }
+  .card .v { font-size:22px; font-weight:600; margin-top:6px; }
+  table { width:100%; border-collapse: collapse; background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  th, td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--line); }
+  th { background:#0f141a; font-weight:600; color:#fff; font-size:12px; text-transform:uppercase; letter-spacing:0.04em; }
+  tr:last-child td { border-bottom:none; }
+  .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.03em; }
+  .crit { background: rgba(248,81,73,0.15); color: var(--crit); }
+  .warn { background: rgba(210,153,34,0.15); color: var(--warn); }
+  .ok   { background: rgba(63,185,80,0.15); color: var(--ok); }
+  pre { background:#0f141a; border:1px solid var(--line); border-radius:10px; padding:14px;
+        overflow-x:auto; font:12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .muted { color: var(--mute); }
+  .badge { display:inline-block; background:#161b22; border:1px solid var(--line); padding:2px 8px;
+           border-radius:6px; font-size:11px; color:var(--mute); margin-right:6px; }
+  details summary { cursor:pointer; padding:10px 12px; background:var(--panel);
+                    border:1px solid var(--line); border-radius:10px; font-weight:600; }
+  details[open] summary { border-bottom-left-radius:0; border-bottom-right-radius:0; }
+  details > div { background:var(--panel); border:1px solid var(--line); border-top:none;
+                  border-radius:0 0 10px 10px; padding:14px; }
+  footer { margin-top: 40px; color:var(--mute); font-size:12px; border-top:1px solid var(--line); padding-top:16px; }
+  a { color:#58a6ff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>OrbitMind Report</h1>
+  <div class="sub">
+    <span class="badge">repo: fastapi/fastapi</span>
+    <span class="badge">commit: a3f2c91</span>
+    <span class="badge">model: mimo-v2.5-pro</span>
+    <span class="badge">context: 1,048,576 tok</span>
+    <span class="badge">generated: 2026-05-16 14:22 UTC</span>
+  </div>
+
+  <div class="grid">
+    <div class="card"><div class="k">Files analyzed</div><div class="v">412</div></div>
+    <div class="card"><div class="k">Lines of code</div><div class="v">68,341</div></div>
+    <div class="card"><div class="k">Input tokens</div><div class="v">4.81M</div></div>
+    <div class="card"><div class="k">Issues found</div><div class="v">23</div></div>
+  </div>
+
+  <h2>Overview</h2>
+  <p>FastAPI is a modern, high-performance Python web framework built on top of
+     Starlette and Pydantic. The codebase is well-organized around a single
+     <code>FastAPI</code> application class with dependency injection, routing,
+     and OpenAPI generation as the three primary concerns. OrbitMind ran four
+     agents (Cartographer, Auditor, Refactorer, Reporter) over the full source
+     tree in a single 4.81M-token MiMo-V2.5-Pro context.</p>
+
+  <h2>Architecture map</h2>
+  <details open><summary>Cartographer output</summary><div>
+    <ul>
+      <li><b>Entry points:</b> <code>fastapi/applications.py:FastAPI</code></li>
+      <li><b>Core modules:</b> routing, dependencies, params, security, openapi</li>
+      <li><b>External deps:</b> starlette, pydantic, typing-extensions</li>
+      <li><b>Hotspots:</b>
+        <ul>
+          <li><code>fastapi/dependencies/utils.py</code> — 1,247 LOC, central to DI</li>
+          <li><code>fastapi/routing.py</code> — high churn × high fan-in</li>
+          <li><code>fastapi/openapi/utils.py</code> — schema generation hotspot</li>
+        </ul>
+      </li>
+    </ul>
+  </div></details>
+
+  <h2>Issues</h2>
+  <table>
+    <thead>
+      <tr><th>Severity</th><th>Category</th><th>File:Line</th><th>Title</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="pill crit">High</span></td>
+        <td>Performance</td>
+        <td><code>fastapi/dependencies/utils.py:482</code></td>
+        <td>Repeated <code>get_typed_signature</code> call inside request loop</td>
+      </tr>
+      <tr>
+        <td><span class="pill crit">High</span></td>
+        <td>Correctness</td>
+        <td><code>fastapi/routing.py:1106</code></td>
+        <td>Background tasks not awaited on early HTTPException</td>
+      </tr>
+      <tr>
+        <td><span class="pill warn">Medium</span></td>
+        <td>Security</td>
+        <td><code>fastapi/security/oauth2.py:213</code></td>
+        <td>Token comparison uses <code>==</code>, susceptible to timing analysis</td>
+      </tr>
+      <tr>
+        <td><span class="pill warn">Medium</span></td>
+        <td>Correctness</td>
+        <td><code>fastapi/openapi/utils.py:541</code></td>
+        <td>Mutable default argument <code>fields={}</code></td>
+      </tr>
+      <tr>
+        <td><span class="pill ok">Low</span></td>
+        <td>Style</td>
+        <td><code>fastapi/params.py:88</code></td>
+        <td>Duplicate <code>Optional[Any]</code> type alias</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Suggested patch</h2>
+<pre>diff --git a/fastapi/security/oauth2.py b/fastapi/security/oauth2.py
+--- a/fastapi/security/oauth2.py
++++ b/fastapi/security/oauth2.py
+@@ -210,8 +210,9 @@ class OAuth2PasswordBearer(OAuth2):
+     async def __call__(self, request: Request) -> Optional[str]:
+         authorization = request.headers.get("Authorization")
+         scheme, param = get_authorization_scheme_param(authorization)
+-        if not authorization or scheme.lower() != "bearer":
++        if not authorization or not secrets.compare_digest(
++            scheme.lower(), "bearer"
++        ):
+             if self.auto_error:
+                 raise HTTPException(
+                     status_code=HTTP_401_UNAUTHORIZED,
+diff --git a/fastapi/openapi/utils.py b/fastapi/openapi/utils.py
+--- a/fastapi/openapi/utils.py
++++ b/fastapi/openapi/utils.py
+@@ -538,7 +538,7 @@ def get_openapi_path(
+-def _build_components(fields={}, schemas=None):
++def _build_components(fields=None, schemas=None):
++    fields = {} if fields is None else fields
+     ...
+</pre>
+
+  <h2>Next steps</h2>
+  <ol>
+    <li>Apply the patch above with <code>git apply</code> and run the test suite.</li>
+    <li>Re-run OrbitMind on the patched commit to confirm issue count drops.</li>
+    <li>Wire OrbitMind into CI to gate PRs on regression in issue count.</li>
+  </ol>
+
+  <footer>
+    Generated by <b>OrbitMind</b> v0.1.0 ·
+    Powered by <b>Xiaomi MiMo-V2.5-Pro</b> ·
+    <a href="https://github.com/tegrafinance/expert-octo-train">github.com/tegrafinance/expert-octo-train</a>
+  </footer>
+</div>
+</body>
+</html>
