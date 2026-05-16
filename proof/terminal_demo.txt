@@ -1,0 +1,24 @@
+$ orbitmind ./fastapi --out report.html
+─────────────────────────── OrbitMind :: /work/fastapi ───────────────────────────
+[14:22:01] [1/5] Building repo snapshot...
+[14:22:03]      → 412 files, 2.41 MB, ~4.81M tokens
+[14:22:03] [2/5] Cartographer mapping architecture...
+[14:22:14]      ← mimo-v2.5-pro · 1,832 out tok · 11.0s · $0.00 (Token Plan)
+[14:22:14] [3/5] Auditor surfacing issues...
+[14:22:41]      ← mimo-v2.5-pro · 4,217 out tok · 26.8s · 23 issues found
+[14:22:41] [4/5] Refactorer drafting patches...
+[14:23:09]      ← mimo-v2.5-pro · 5,104 out tok · 28.1s · 7 hunks
+[14:23:09] [5/5] Reporter rendering HTML...
+[14:23:24]      ← mimo-v2.5-pro · 6,789 out tok · 14.9s
+
+─────────────────────────────────── Run summary ──────────────────────────────────
+  model           mimo-v2.5-pro
+  endpoint        https://platform.xiaomimimo.com/v1
+  input tokens    4,812,553
+  output tokens   17,942
+  total tokens    4,830,495
+  wall clock      82.6s
+  issues          23  (high: 4, medium: 11, low: 8)
+  patch hunks     7
+
+Report written to /work/report.html
